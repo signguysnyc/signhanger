@@ -90,7 +90,7 @@ In M districts that allow residences, the unlit cap is 750 sq ft a sign.
 
 From [1 RCNY 104-21](https://www.nyc.gov/assets/buildings/rules/1_RCNY_104-21.pdf) and [Article 415](https://nycadmincode.readthedocs.io/t28/c04/art415/index.html).
 
-| | Special | Master |
+| Rule | Special | Master |
 | --- | --- | --- |
 | Largest sign | 150 sq ft, one face | Any |
 | Heaviest sign | 1,200 lb | Any |

@@ -17,7 +17,7 @@
 .row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr) 60px;gap:14px;align-items:center;padding:12px 0;border-bottom:2px solid var(--pale);font-weight:700}.row i{height:18px;background:var(--pale);border-radius:9px;overflow:hidden;display:block}.row i span{display:block;height:100%;background:var(--blue)}
 @media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.bar .time{margin-left:0}.bar select{width:100%}}
 </style>
-<main class="wrap">
+<div class="wrap">
 <section id="v-exam" class="plate">
  <div class="bar"><select id="set" aria-label="Question set"></select><select id="mode" aria-label="Mode"><option value="study">Study: see each answer</option><option value="test">Test: 2 hours, no answers</option></select><button id="start">Start over</button><span class="time" id="clock" role="timer"></span></div>
  <div id="run"><p class="meta" id="meta"></p><h2 id="qt" tabindex="-1"></h2>
@@ -30,7 +30,7 @@
  <div class="bar"><select id="dk" aria-label="Drill type"><option value="mix">Mixed drills</option><option value="cw">Counterweight</option><option value="sl">Sling tension</option><option value="zn">Zoning sign area</option><option value="tk">Block and tackle</option></select><span class="streak" id="streak"></span></div>
  <div class="drill"><div><h2 id="dq"></h2><form id="df"><input id="da" inputmode="decimal" autocomplete="off" aria-label="Your answer"><span id="du" style="font-weight:700"></span><button class="go">Check</button><button type="button" id="dn">New problem</button></form><p id="steps" role="status"></p></div><div class="pic" id="dp"></div></div>
 </section>
-</section><p style="color:#fff;margin-top:22px;max-width:75ch">Answers follow the 2022 Appendix H and current zoning. The official bulletin still lists the 2014 editions, so confirm which one is tested. Your scores stay in this browser.</p></div></main>
+</div><p style="color:#fff;margin-top:22px;max-width:75ch">Answers follow the 2022 Appendix H and current zoning. The official bulletin still lists the 2014 editions, so confirm which one is tested. Your scores stay in this browser.</p></div></main>
 <script src="/a/bank.js"></script><script src="/a/art.js"></script><script>
 {const $=i=>document.getElementById(i),esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),KEY='msh1';
 const by=Object.fromEntries(BANK.map(q=>[q.id,q])),SEC=[...new Set(BANK.map(q=>q.s))];
