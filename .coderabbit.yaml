@@ -1,0 +1,16 @@
+# CodeRabbit reviews each pull request. All settings: https://docs.coderabbit.ai/reference/configuration
+language: en-US
+reviews:
+  profile: chill
+  auto_review:
+    enabled: true
+    drafts: false
+  path_filters:
+    - "!public/files/**"
+    - "!public/a/bank.js"
+  path_instructions:
+    - path: "public/**"
+      instructions: |
+        Public study site. Flag broken pages, wrong exam facts, anything a screen reader or keyboard user cannot use, and any private company detail.
+chat:
+  allow_non_org_members: false
