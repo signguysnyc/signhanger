@@ -1,0 +1,37 @@
+# Checks that the live site answers. Down: opens a "site-down" issue. Back up: closes it.
+# GitHub turns this off after 60 days with no change to a public repo, and emails first.
+name: Live site check
+
+on:
+  schedule:
+    - cron: "37 11,15,19,23 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: site-check
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      ALERT_REPEAT: "no"
+      SITE: https://hanger.signguysnyc.com/practice/
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check the site and open or close the site-down issue
+        run: |
+          if curl --fail --silent --show-error --max-time 30 --retry 4 --retry-delay 30 --retry-all-errors \
+               "$SITE" -o "$RUNNER_TEMP/page.html" && grep -q "Master Sign Hanger" "$RUNNER_TEMP/page.html"; then
+            .github/scripts/alert.sh clear site-down "The site is answering again: $RUN_URL"
+          else
+            .github/scripts/alert.sh open site-down "The exam prep site is down" \
+              "$SITE did not answer correctly after 5 tries. Check Render > signhanger > Events, then the domain at GoDaddy. Log: $RUN_URL"
+          fi
