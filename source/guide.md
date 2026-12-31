@@ -29,7 +29,7 @@ You must also be an officer, partner or sole proprietor of a business with a New
 
 The older exam bulletin lists lower exam fees, so confirm the amount with DOB before you pay.
 
-**If you fail:** wait 14 days to retake the written, up to 3 tries in 6 months. Wait 90 days to retake the practical, up to 2 tries in 12 months. Each try needs a new application and the full fee.
+**If you fail:** wait 14 days before you apply again for the written, up to 3 tries in 6 months. Wait 90 days from the exam before you apply again for the practical, up to 2 tries in 12 months. Each try needs a new application and the full fee.
 
 ## What the written exam covers
 
@@ -111,7 +111,7 @@ Start with the crane rule, [1 RCNY 3319-01](https://www.nyc.gov/assets/buildings
 | Periodic inspection | Every 1 to 12 months |
 | Running rope removal | 6 broken wires in one lay, or 3 in one strand in one lay |
 | Drum | 3 full wraps left at all times |
-| Power lines | 20 ft by default; 10 ft if confirmed 50 kV or less |
+| Power lines | 20 ft by default for lines up to 350 kV; 10 ft if confirmed 50 kV or less. Over 350 kV: 50 ft, and over 1,000 kV the utility sets it |
 | Suspended load | Operator stays at the controls; no one underneath |
 | Suspended scaffolds | Inspect before every shift; stop work above 30 mph |
 | Old hoist rope | Never reused as slings |

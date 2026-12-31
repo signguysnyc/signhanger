@@ -28,10 +28,12 @@ jobs:
       - uses: actions/checkout@v7
       - name: Check the site and open or close the site-down issue
         run: |
+          # Trouble with GitHub itself is only a warning, for the same reason, and the checks after it still run.
+          tell() { .github/scripts/alert.sh "$@" || echo "::warning::Could not update the GitHub issue ($1 $2)"; }
           if curl --fail --silent --show-error --max-time 30 --retry 4 --retry-delay 30 --retry-all-errors \
                "$SITE" -o "$RUNNER_TEMP/page.html" && grep -q "Master Sign Hanger" "$RUNNER_TEMP/page.html"; then
-            .github/scripts/alert.sh clear site-down "The site is answering again: $RUN_URL"
+            tell clear site-down "The site is answering again: $RUN_URL"
           else
-            .github/scripts/alert.sh open site-down "The exam prep site is down" \
+            tell open site-down "The exam prep site is down" \
               "$SITE did not answer correctly after 5 tries. Check Render > signhanger > Events, then the domain at GoDaddy. Log: $RUN_URL"
           fi
