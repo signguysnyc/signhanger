@@ -11,18 +11,18 @@
 .why{border-top:4px solid var(--red);padding-top:14px}.why strong{display:block;font-size:22px;line-height:1.2;margin-bottom:6px}.why small{display:block;margin-top:10px;font-size:14px;font-weight:700}
 .why svg,.pic svg{width:100%;height:auto;margin-top:14px}svg text{font-family:Overpass,Arial,sans-serif}
 .nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px}.nums button{padding:0;border:0;background:var(--pale);font-size:15px}
-.nums .a{background:var(--steel);color:#0a2a66}.nums .r{background:var(--blue);color:#fff}.nums .w{background:var(--red);color:#fff}.nums .cur{outline:4px solid var(--ink);outline-offset:-4px}.nums .f{text-decoration:underline 3px}
+.nums .a{background:var(--steel);color:#0a2a66}.nums .r{background:var(--blue);color:#fff}.nums .x{background:var(--red);color:#fff}.nums .cur{outline:4px solid var(--ink);outline-offset:-4px}.nums .f{text-decoration:underline 3px}
 .foot{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.score{font-size:clamp(56px,10vw,110px);line-height:1;font-weight:800;color:var(--blue)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.why:focus,#sum:focus{outline:none}.tabs a:focus-visible{outline-color:#fff}.score{font-size:clamp(56px,10vw,110px);line-height:1;font-weight:800;color:var(--blue)}
 .row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr) 60px;gap:14px;align-items:center;padding:12px 0;border-bottom:2px solid var(--pale);font-weight:700}.row i{height:18px;background:var(--pale);border-radius:9px;overflow:hidden;display:block}.row i span{display:block;height:100%;background:var(--blue)}
 @media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.bar .time{margin-left:0}.bar select{width:100%}}
 </style>
 <div class="wrap">
 <section id="v-exam" class="plate">
- <div class="bar"><select id="set" aria-label="Question set"></select><select id="mode" aria-label="Mode"><option value="study">Study: see each answer</option><option value="test">Test: 2 hours, no answers</option></select><button id="start">Start over</button><span class="time" id="clock" role="timer"></span></div>
+ <div class="bar"><select id="set" aria-label="Question set"></select><select id="mode" aria-label="Mode"><option value="study">Study: see each answer</option><option value="test">Test: exam pace, no answers</option></select><button id="start">Start over</button><span class="time" id="clock" role="timer"></span></div>
  <div id="run"><p class="meta" id="meta"></p><h2 id="qt" tabindex="-1"></h2>
   <div class="two"><div><div id="opts"></div><div class="foot"><button id="prev">Back</button><button id="next" class="go">Next question</button><button id="flag">Flag it</button><button id="fin">Finish and score</button></div><p id="warn" role="status" style="margin-top:12px;font-weight:700"></p></div>
-  <aside><div id="why" class="why" hidden></div><div id="grid" class="nums"></div></aside></div></div>
+  <aside><div id="why" class="why" tabindex="-1" hidden></div><div id="grid" class="nums"></div></aside></div></div>
  <div id="res" hidden></div>
 </section>
 <style>.drill{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}.drill form{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;align-items:center}.drill input{width:150px}#steps{margin-top:18px;white-space:pre-line;font-weight:700}.streak{font-size:24px;font-weight:800;color:var(--red);margin-left:auto}@media(max-width:760px){.drill{grid-template-columns:minmax(0,1fr)}}</style>
@@ -43,29 +43,29 @@ const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.ra
 const sets=()=>[['A','Practice exam A (50)'],['B','Practice exam B (50)'],['Q','Quick 10, mixed'],...SEC.map((s,i)=>['S'+i,`${s} only (${BANK.filter(q=>q.s==s).length})`]),['M',`My misses (${mem.miss.length})`]];
 const fillSets=v=>{$('set').innerHTML=sets().map(([k,t])=>`<option value="${k}"${k=='M'&&!mem.miss.length?' disabled':''}>${t}</option>`).join('');$('set').value=v};
 function begin(set,mode){let ids=set=='A'||set=='B'?BANK.filter(q=>q.e==set).map(q=>q.id):set=='Q'?shuf(BANK).slice(0,10).map(q=>q.id):set=='M'?[...mem.miss]:BANK.filter(q=>q.s==SEC[+set[1]]).map(q=>q.id);
- ids=shuf(ids);S={set,mode,ids,ord:Object.fromEntries(ids.map(i=>[i,shuf([0,1,2,3])])),ans:{},flag:{},pos:0,end:mode=='test'?Date.now()+ids.length*144e3:0,done:0};save();draw()}
+ if(!ids.length)return begin('A',mode);ids=shuf(ids);S={set,mode,ids,ord:Object.fromEntries(ids.map(i=>[i,shuf([0,1,2,3])])),ans:{},flag:{},pos:0,end:mode=='test'?Date.now()+ids.length*144e3:0,done:0};save();draw()}
 const seen=id=>S.done||(S.mode=='study'&&S.ans[id]!=null);
 function draw(){fillSets(S.set);$('mode').value=S.mode;$('run').hidden=S.done==1;$('res').hidden=S.done!=1;tick();if(S.done==1)return result();
  const id=S.ids[S.pos],q=by[id],sh=seen(id),o=S.ord[id];
  $('meta').textContent=`Question ${S.pos+1} of ${S.ids.length}. ${q.s}: ${q.t}`;$('qt').textContent=q.q;
  $('opts').innerHTML=o.map((x,i)=>`<button class="opt ${sh&&x==0?'ok':sh&&S.ans[id]==x?'bad':S.ans[id]==x?'sel':''}" data-x="${x}" aria-pressed="${S.ans[id]==x}"${sh?' disabled style="opacity:1"':''}><b>${'ABCD'[i]}</b><span>${esc(q.o[x])}</span></button>`).join('');
  const w=$('why');w.hidden=!sh;if(sh)w.innerHTML=`<strong>${S.ans[id]==0?'Correct':S.ans[id]==null?'Not answered':'Not quite'}. ${'ABCD'[o.indexOf(0)]}: ${esc(q.o[0])}</strong>${esc(q.w)}${pic(q)}<small>${esc(q.r)}${q.c?'':'. Trade or OSHA standard; confirm it against Building Code Chapter 33.'}</small>`;
- $('grid').hidden=sh;$('grid').innerHTML=S.ids.map((k,i)=>`<button data-i="${i}" aria-label="Question ${i+1}${S.flag[k]?', flagged':''}" class="${i==S.pos?'cur ':''}${S.flag[k]?'f ':''}${S.ans[k]==null?'':seen(k)?(S.ans[k]==0?'r':'w'):'a'}">${i+1}</button>`).join('');
+ $('grid').hidden=sh;$('grid').innerHTML=S.ids.map((k,i)=>`<button data-i="${i}" aria-label="Question ${i+1}${S.flag[k]?', flagged':''}" class="${i==S.pos?'cur ':''}${S.flag[k]?'f ':''}${S.ans[k]==null?'':seen(k)?(S.ans[k]==0?'r':'x'):'a'}">${i+1}</button>`).join('');
  $('prev').disabled=!S.pos;$('next').textContent=S.pos==S.ids.length-1?'Back to question 1':'Next question';$('flag').textContent=S.flag[id]?'Remove flag':'Flag it';$('fin').hidden=S.done==2;$('fin').textContent='Finish and score';$('warn').textContent=S.done==2?'Reviewing a finished exam. Press Start over for a new one.':''}
 function result(){const n=S.ids.length,r=S.ids.filter(i=>S.ans[i]===0).length,need=Math.ceil(n*.7),p=r>=need,g=SEC.map(s=>[s,S.ids.filter(i=>by[i].s==s)]).filter(x=>x[1].length);
  const weak=[...g].sort((a,b)=>a[1].filter(i=>S.ans[i]===0).length/a[1].length-b[1].filter(i=>S.ans[i]===0).length/b[1].length)[0][0];
- $('res').innerHTML=`<p class="score">${r} of ${n}</p><h2 style="margin:12px 0 22px">${p?`Pass. You needed ${need}.`:`Not yet. You needed ${need}, so you are ${need-r} short.`} Work on ${esc(weak.toLowerCase())} next.</h2>${g.map(([s,a])=>{const k=a.filter(i=>S.ans[i]===0).length;return `<div class="row"><span>${s}</span><i><span style="width:${k/a.length*100}%"></span></i><span>${k}/${a.length}</span></div>`}).join('')}<div class="foot"><button class="go" id="rev">Review answers</button><button id="again">Practice my misses</button></div>`;
+ $('res').innerHTML=`<p class="score" aria-hidden="true">${r} of ${n}</p><h2 id="sum" tabindex="-1" style="margin:12px 0 22px"><span class="sr">${r} of ${n}. </span>${p?`Pass. You needed ${need}.`:`Not yet. You needed ${need}, so you are ${need-r} short.`} Work on ${esc(weak.toLowerCase())} next.</h2>${g.map(([s,a])=>{const k=a.filter(i=>S.ans[i]===0).length;return `<div class="row"><span>${s}</span><i><span style="width:${k/a.length*100}%"></span></i><span>${k}/${a.length}</span></div>`}).join('')}<div class="foot"><button class="go" id="rev">Review answers</button><button id="again">Practice my misses</button></div>`;
  $('rev').onclick=()=>{S.done=2;S.pos=Math.max(0,S.ids.findIndex(i=>S.ans[i]!==0));save();draw()};$('again').disabled=!mem.miss.length;$('again').onclick=()=>begin('M','study')}
 function mark(id){mem.miss=mem.miss.filter(i=>i!=id);if(S.ans[id]!==0)mem.miss.push(id)}
-function finish(){if(S.mode=='test')S.ids.forEach(mark);S.done=1;save();draw();$('v-exam').scrollIntoView()}
+function finish(){S.ids.forEach(mark);S.done=1;save();draw();$('v-exam').scrollIntoView();setTimeout(()=>$('sum')?.focus({preventScroll:true}))}
 function tick(){const c=$('clock');if(!S||S.mode!='test'||S.done){c.textContent='';return}const l=Math.max(0,Math.round((S.end-Date.now())/1000));c.textContent=`${Math.floor(l/3600)}:${String(Math.floor(l/60)%60).padStart(2,'0')}:${String(l%60).padStart(2,'0')} left`;if(!l)finish()}
-$('opts').onclick=e=>{const b=e.target.closest('[data-x]');if(!b||b.disabled)return;const id=S.ids[S.pos];S.ans[id]=+b.dataset.x;if(S.mode=='study')mark(id);save();draw()};
+$('opts').onclick=e=>{const b=e.target.closest('[data-x]');if(!b||b.disabled)return;if(S.mode=='test'&&Date.now()>=S.end)return finish();const id=S.ids[S.pos];S.ans[id]=+b.dataset.x;if(S.mode=='study')mark(id);save();draw();(S.mode=='study'?$('why'):$('opts').querySelector('.sel'))?.focus({preventScroll:true})};
 $('grid').onclick=e=>{const b=e.target.closest('[data-i]');if(b){S.pos=+b.dataset.i;save();draw()}};
 $('prev').onclick=()=>{S.pos--;save();draw()};$('next').onclick=()=>{S.pos=(S.pos+1)%S.ids.length;save();draw();$('qt').focus({preventScroll:true})};
 $('flag').onclick=()=>{const i=S.ids[S.pos];S.flag[i]=!S.flag[i];save();draw()};
 $('fin').onclick=()=>{const u=S.ids.filter(i=>S.ans[i]==null).length;if(u&&$('fin').textContent!='Score it anyway'){$('warn').textContent=`${u} not answered yet. Blanks count as wrong.`;$('fin').textContent='Score it anyway'}else finish()};
 $('start').onclick=()=>begin($('set').value,$('mode').value);$('set').onchange=$('start').onclick;$('mode').onchange=$('start').onclick;
-load();if(!S||!S.ids||S.ids.some(i=>!by[i]))begin('A','study');else draw();setInterval(tick,1000);
+load();if(!S||!S.ids||!S.ids.length||S.ids.some(i=>!by[i]))begin('A','study');else draw();setInterval(tick,1000);
 // drills
 const pk=a=>a[Math.floor(Math.random()*a.length)],f=n=>n.toLocaleString('en-US',{maximumFractionDigits:1});let D,st=0;
 const G={cw(){const L=pk([750,1000,1250,1500,1800,2000]),o=pk([1,1.5,2,2.5]),b=pk([10,12,14,16,18,20]),t=4*L*o,w=t/b,u=Math.random()<.4;return u?{q:`A scaffold beam carries ${f(L)} lb with a ${o} ft overhang and a ${b} ft back span. How many 50 lb counterweights at 4 to 1?`,a:Math.ceil(w/50-1e-9),u:'weights',s:`4 x ${f(L)} x ${o} = ${f(t)}\n${f(t)} / ${b} = ${f(w)} lb\n${f(w)} / 50 = ${f(w/50)}, rounded up`,p:ART.cw(L,o,b,'?')}:{q:`A scaffold beam carries ${f(L)} lb with a ${o} ft overhang and a ${b} ft back span. What counterweight is needed at 4 to 1?`,a:w,u:'lb',s:`4 x ${f(L)} x ${o} = ${f(t)}\n${f(t)} / ${b} = ${f(w)} lb`,p:ART.cw(L,o,b,'?')}},
