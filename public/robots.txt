@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://hanger.signguysnyc.com/sitemap.xml
