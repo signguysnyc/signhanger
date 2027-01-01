@@ -1,3 +1,5 @@
+<p align="center"><img src=".github/images/logo.png" alt="Sign Guys NYC logo" width="160"></p>
+
 # Master Sign Hanger prep
 
 Static site for hanger.signguysnyc.com. Render publishes the `public` folder. No build step.
